@@ -11,6 +11,26 @@ To bump the mainline kernel: pick a tag from [CachyOS/linux/releases](https://gi
 
 _**NOTE:** The configuration files and prebuilt kernels are optimized for X86_64_v3 instruction sets, this should be fine for most Surface devices, but might not work on very old (1st or 2nd gen) devices._
 
+## Branch `sp6-cameras`: Surface Pro 6 camera support
+
+This branch is a personal build for the **Surface Pro 6 (model 1796)**. It adds working front (OV5693) and rear (OV8865) cameras, plus the IR camera's illuminator (OV7251), on top of the normal linux-cachyos-surface build. Only the `linux-cachyos-surface` variant is changed; `-lts` is untouched. Use `main` unless you have this hardware.
+
+**What it adds:** `linux-cachyos-surface/sp6-cameras.diff`, applied in `prepare()` right after the linux-surface patches (it is made against them). It contains:
+
+- The drivers from [linux-surface/kernel PR #181](https://github.com/linux-surface/kernel/pull/181) (head `f89440a2`):
+  - OV8865: frame-length register fix (long exposures gave black frames), blanking reset on mode change, finer gain steps.
+  - OV5693: Bayer-phase and binned-mode fixes.
+  - OV7251: IR illuminator strobe.
+  - Orientation quirks for the Surface Pro 4/5/6 and Book 2, so images come out upright and unmirrored.
+- DMI entries for the `Surface_Pro_6_1796_Commercial` SKU, which the PR doesn't list. These cover sensor flip, ipu-bridge rotation, the IR strobe, and a 30 fps default for the rear 800x600 mode.
+- Two OV8865 fixes that aren't in the PR yet:
+  - HBLANK is now derived from the sensor's SCLK (144 MHz native, 72 MHz binned), so the reported line time matches the real ~26.8 µs. Without this, newer libcamera versions, which set the frame length themselves, run the rear camera at about a third of the requested frame rate.
+  - Minimum vertical blanking of 20 lines in the binned modes. Below that the CIO2 loses sync.
+
+**Updating:** merge `main` into this branch as usual. If the build stops at "Applying sp6-cameras.diff..." with rejects, linux-surface has changed one of the camera files, and the diff needs regenerating against the new surface-patched tree. Once PR #181 is merged upstream, the diff shrinks to just the Pro 6 entries and the two OV8865 fixes.
+
+**Userspace:** the cameras work through libcamera (PipeWire's libcamera plugin for browsers and video calls). Image quality depends on libcamera's IPU3 lens-shading support (v0.8+) and per-sensor tuning files, which are not part of this repo.
+
 ## Variants
 
 ### linux-cachyos-surface
