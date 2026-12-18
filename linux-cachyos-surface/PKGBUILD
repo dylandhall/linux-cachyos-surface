@@ -206,7 +206,7 @@ _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 #_srcname=linux-${_stable}
 #_srcname=linux-${_major}
 pkgdesc='Linux EEVDF + LTO + AutoFDO + Propeller Cachy Sauce Kernel by CachyOS with other patches and improvements.'
-pkgrel=1
+pkgrel=2
 _kernver="$pkgver-$pkgrel"
 _kernuname="${pkgver}-${_pkgsuffix}"
 
@@ -220,7 +220,7 @@ _surface_ver="${pkgver}"
 
 # Upstream linux-surface packaging revision. Tracks the trailing suffix on
 # upstream tags like `arch-7.3.5-1` (https://github.com/linux-surface/linux-surface/tags)
-_surface_rel=1
+_surface_rel=2
 # linux-surface only tags an Arch release once Arch ships its own matching
 # kernel (vX.Y.Z-arch1), which can lag the Fedora/Debian releases by days.
 # Only the distro-neutral patches/${_major}/ and configs/surface-${_major}.config
