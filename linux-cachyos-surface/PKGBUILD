@@ -267,6 +267,7 @@ source=(
     "config"
     "${_surface_raw_url}/configs/surface-${_major}.config"
     "linux-surface::git+${_surface_repo_url}"
+    "sp6-cameras.diff"
     )
 
 # LLVM makedepends
@@ -384,6 +385,11 @@ prepare() {
         echo "Applying surface patch ${p##*/}..."
         patch -Np1 < "$p"
     done
+
+    # Surface Pro 6 cameras (PR #181 + local fixes). Applied after the
+    # linux-surface patches, which it is made against.
+    echo "Applying sp6-cameras.diff..."
+    patch -Np1 < ../sp6-cameras.diff
 
     echo "Setting config..."
     ./scripts/kconfig/merge_config.sh -m ../config ../surface-${_major}.config
@@ -925,5 +931,6 @@ done
 
 b2sums=('SKIP'
         'e6fc382da6b317f14b0ffe1e22e120ea8c9efa03a95ee58360765629b7b81f89e98f04349134232215ae0ff8aa10c2200a7551a3c3aeb1e5d1fb1e4c5673f0e9'
+        'SKIP'
         'SKIP'
         'SKIP')
