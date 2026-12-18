@@ -1,5 +1,9 @@
 # CachyOS Kernel for Surface Devices
 
+### NOTE
+
+If you want camera fixes for a surface 6 (tested by me) or other surface laptops coming from https://github.com/linux-surface/kernel/pull/181 use the branch `sp6-cameras`. I also use a patched version of libcamera but they don't accept AI patches so it's just a local build to fix crashes. Let me know if you want it, hopefully the fixes will make it into upstream someday.
+
 This repository includes the files needed to build an optimized CachyOS kernel including custom patches for Microsoft Surface devices. The patches are based on the work from the linux-surface repository. The patches have been updated to ensure compatibility with CachyOS's patches.
 
 The Microsoft Surface patches and per-version config fragment are pulled directly from the official [linux-surface/linux-surface](https://github.com/linux-surface/linux-surface) repository at build time. The git ref to check out is controlled by the `_surface_ref` variable in each `PKGBUILD`:
